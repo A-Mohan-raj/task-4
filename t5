@@ -1,0 +1,24 @@
+
+n = int(input())
+records = []
+
+for _ in range(n):
+    student = input()
+    book = input()
+    days = int(input())
+    records.append({"student": student, "book": book, "days": days})
+
+borrow_more_than_7 = []
+book_count = {}
+
+for r in records:
+    if r["days"] > 7:
+        borrow_more_than_7.append(r["student"])
+
+    if r["book"] in book_count:
+        book_count[r["book"]] += 1
+    else:
+        book_count[r["book"]] = 1
+
+print(borrow_more_than_7)
+print(book_count)

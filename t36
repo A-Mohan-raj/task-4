@@ -1,0 +1,21 @@
+
+n = int(input())
+balance = {}
+
+for _ in range(n):
+    r = eval(input())
+    acc = r["account_id"]
+    amt = r["amount"]
+    t = r["type"]
+
+    balance.setdefault(acc, 0)
+
+    if t == "CREDIT":
+        balance[acc] += amt
+    else:
+        balance[acc] -= amt
+
+top = max(balance, key=balance.get)
+
+print(balance)
+print(top)

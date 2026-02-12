@@ -1,0 +1,18 @@
+n = int(input())
+reports = []
+high = []
+count = {}
+
+for _ in range(n):
+    r = eval(input())
+    reports.append(r)
+
+for r in reports:
+    if r["severity"] == "HIGH":
+        high.append(r)
+
+    v = r["app_version"]
+    count[v] = count.get(v, 0) + 1
+
+print(high)
+print(count)

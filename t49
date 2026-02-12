@@ -1,0 +1,19 @@
+
+n = int(input())
+records = []
+invalid = []
+dup_rest = set()
+
+for _ in range(n):
+    r = eval(input())
+    records.append(r)
+
+for r in records:
+    if not r["items"]:
+        invalid.append(r)
+
+    if len(r["items"]) != len(set(r["items"])):
+        dup_rest.add(r["restaurant"])
+
+print(invalid)
+print(dup_rest)

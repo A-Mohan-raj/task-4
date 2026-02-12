@@ -1,0 +1,17 @@
+list1={
+    "naveen":["Python","Java","HTML","CSS"],
+    "jeeva":["Python","HTML"],
+    "gayathri":["Java","HTML","CSS"]
+}
+max_modules=0
+topper=""
+for name,modules in list1.items():
+    count=len(modules)
+    print(name,"completed",count,"modules")
+
+    if count>max_modules:
+        max_modules=count
+        topper=name
+
+print("\nStudent with maximum modules is:")
+print(topper,"with",max_modules)

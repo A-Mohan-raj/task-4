@@ -1,0 +1,7 @@
+files = ["a.py","b.txt","c.py","readme","d.txt"]
+
+grp = {}
+for f in files:
+    ext = f.rsplit(".", 1)[1] if "." in f else ""
+    grp.setdefault(ext, []).append(f)
+print(grp)

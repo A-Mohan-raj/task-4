@@ -1,0 +1,21 @@
+
+n = int(input())
+docs = []
+common = None
+invalid = []
+
+for _ in range(n):
+    d = eval(input())
+    docs.append(d)
+
+for d in docs:
+    if not d["tags"]:
+        invalid.append(d)
+
+    if common is None:
+        common = set(d["tags"])
+    else:
+        common &= set(d["tags"])
+
+print(invalid)
+print(common)

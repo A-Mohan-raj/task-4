@@ -1,0 +1,31 @@
+n = int(input("Enter number of votes: "))
+
+votes = []
+
+for i in range(n):
+    voter = input("Enter voter id: ")
+    candidate = input("Enter candidate name: ")
+    votes.append((voter, candidate))
+
+seen_voters = set()
+invalid_votes = []
+vote_count = {}
+
+for voter, candidate in votes:
+
+    if voter in seen_voters:
+        invalid_votes.append((voter, candidate))
+    else:
+        seen_voters.add(voter)
+
+        if candidate in vote_count:
+            vote_count[candidate] += 1
+        else:
+            vote_count[candidate] = 1
+
+print("\nInvalid Votes:")
+print(invalid_votes)
+
+print("\nFinal Vote Count Per Candidate:")
+for candidate, count in vote_count.items():
+    print(candidate, ":", count)

@@ -1,0 +1,12 @@
+stops = list(map(int, input().split()))
+
+avg = sum(stops) / len(stops)
+max_stop = stops.index(max(stops))
+
+below_avg = []
+for i in range(len(stops)):
+    if stops[i] < avg:
+        below_avg.append(i)
+
+print(max_stop)
+print(below_avg)

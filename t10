@@ -1,0 +1,31 @@
+n = int(input("Enter number of reservations: "))
+
+reservations = []
+
+for i in range(n):
+    coach = input("Enter coach name: ")
+    seat = int(input("Enter seat number: "))
+    reservations.append((coach, seat))
+
+seen = set()
+duplicates = []
+coach_count = {}
+
+for coach, seat in reservations:
+
+    if (coach, seat) in seen:
+        duplicates.append((coach, seat))
+    else:
+        seen.add((coach, seat))
+
+    if coach in coach_count:
+        coach_count[coach] += 1
+    else:
+        coach_count[coach] = 1
+
+print("\nDuplicate seat bookings:")
+print(duplicates)
+
+print("\nTotal unique seats booked per coach:")
+for coach, count in coach_count.items():
+    print(coach, ":", count)

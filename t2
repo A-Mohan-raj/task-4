@@ -1,0 +1,12 @@
+user1_movies = ["Inception", "Avatar", "Titanic", "Joker"]
+user2_movies = ["Avatar", "Joker", "Interstellar", "Gladiator"]
+
+set1 = set(user1_movies)
+set2 = set(user2_movies)
+
+common_movies = set1 & set2
+
+unique_movies = set1 ^ set2
+
+print("Common movies:", list(common_movies))
+print("Movies watched by either one but not both:", list(unique_movies))

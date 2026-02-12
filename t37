@@ -1,0 +1,27 @@
+
+n = int(input())
+prefs = {}
+
+for _ in range(n):
+    s = input()
+    p = set(input().split())
+    prefs[s] = p
+
+mutual = []
+isolated = []
+
+for s in prefs:
+    for p in prefs[s]:
+        if p in prefs and s in prefs[p]:
+            mutual.append((s, p))
+
+for s in prefs:
+    found = False
+    for p in prefs.values():
+        if s in p:
+            found = True
+    if not found:
+        isolated.append(s)
+
+print(mutual)
+print(isolated)

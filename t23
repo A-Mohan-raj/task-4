@@ -1,0 +1,16 @@
+n = int(input())
+logs = []
+seen = []
+invalid = []
+
+for _ in range(n):
+    emp = input()
+    time = input()
+    entry = (emp, time)
+
+    if entry in seen:
+        invalid.append(entry)
+    else:
+        seen.append(entry)
+
+print(invalid)

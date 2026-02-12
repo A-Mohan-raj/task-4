@@ -1,0 +1,22 @@
+n = int(input())
+shows = {}
+
+for i in range(n):
+    time = input()
+    seats = set(map(int, input().split()))
+    shows[time] = seats
+
+full = []
+common = None
+
+for t in shows:
+    if common is None:
+        common = shows[t]
+    else:
+        common &= shows[t]
+
+    if len(shows[t]) >= 10:
+        full.append(t)
+
+print(full)
+print(common)

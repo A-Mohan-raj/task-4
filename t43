@@ -1,0 +1,15 @@
+n = int(input())
+sessions = {}
+attend_count = {}
+
+for _ in range(n):
+    sid = input()
+    aid = input()
+
+    sessions.setdefault(sid, set()).add(aid)
+    attend_count[aid] = attend_count.get(aid, 0) + 1
+
+multi = [a for a in attend_count if attend_count[a] > 1]
+
+print({s: len(sessions[s]) for s in sessions})
+print(multi)

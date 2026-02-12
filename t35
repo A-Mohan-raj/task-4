@@ -1,0 +1,20 @@
+
+n = int(input())
+devices = {}
+
+for _ in range(n):
+    d = input()
+    status = input().split()
+    devices[d] = status
+
+off = []
+always_on = []
+
+for d in devices:
+    if "OFF" in devices[d]:
+        off.append(d)
+    if "OFF" not in devices[d]:
+        always_on.append(d)
+
+print(off)
+print(always_on)

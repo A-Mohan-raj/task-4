@@ -1,0 +1,13 @@
+
+n = int(input())
+count = {}
+
+for _ in range(n):
+    r = eval(input())
+    s = r["sentiment"]
+    count[s] = count.get(s, 0) + 1
+
+top = max(count, key=count.get)
+
+print(count)
+print(top)

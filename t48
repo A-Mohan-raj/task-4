@@ -1,0 +1,17 @@
+n = int(input())
+bids = {}
+max_bid = 0
+top_bidder = ""
+
+for _ in range(n):
+    b = input()
+    amt = int(input())
+    bids.setdefault(b, []).append(amt)
+
+for b in bids:
+    if max(bids[b]) > max_bid:
+        max_bid = max(bids[b])
+        top_bidder = b
+
+print({b: max(bids[b]) for b in bids})
+print(top_bidder)

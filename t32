@@ -1,0 +1,24 @@
+n = int(input())
+data = {}
+
+for _ in range(n):
+    name = input()
+    exp = list(map(int, input().split()))
+    data[name] = exp
+
+total = {}
+sum_all = 0
+
+for k in data:
+    total[k] = sum(data[k])
+    sum_all += total[k]
+
+avg = sum_all / len(data)
+
+above = []
+for k in total:
+    if total[k] > avg:
+        above.append(k)
+
+print(total)
+print(above)

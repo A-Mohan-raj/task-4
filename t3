@@ -1,0 +1,25 @@
+n = int(input("Enter number of exam slot entries: "))
+
+exam_slots = []
+for i in range(n):
+    student = input("Enter student name: ")
+    slot = int(input("Enter slot number: "))
+    exam_slots.append((student, slot))
+
+seen_students = set()
+seen_slots = set()
+invalid_assignments = []
+
+for student, slot in exam_slots:
+    if student in seen_students or slot in seen_slots:
+        invalid_assignments.append((student, slot))
+    else:
+        seen_students.add(student)
+        seen_slots.add(slot)
+
+if invalid_assignments:
+    print("\nInvalid assignments:")
+    for item in invalid_assignments:
+        print(item)
+else:
+    print("\nAll exam slot assignments are valid")

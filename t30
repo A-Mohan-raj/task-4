@@ -1,0 +1,17 @@
+n = int(input())
+data = {}
+
+for _ in range(n):
+    name = input()
+    assigns = set(map(int, input().split()))
+    data[name] = assigns
+
+all_assigns = set()
+for a in data.values():
+    all_assigns |= a
+
+for s in data:
+    if data[s] == all_assigns:
+        print(s)
+
+print(all_assigns)

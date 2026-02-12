@@ -1,0 +1,22 @@
+n = int(input())
+records = []
+
+for _ in range(n):
+    pid = input()
+    doc = input()
+    visit = int(input())
+    records.append({"patient": pid, "doctor": doc, "visit": visit})
+
+doc_visits = {}
+max_patient = ""
+max_visit = 0
+
+for r in records:
+    doc_visits[r["doctor"]] = doc_visits.get(r["doctor"], 0) + r["visit"]
+
+    if r["visit"] > max_visit:
+        max_visit = r["visit"]
+        max_patient = r["patient"]
+
+print(doc_visits)
+print(max_patient)

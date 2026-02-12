@@ -1,0 +1,22 @@
+n = int(input("Enter number of students: "))
+
+attendance = {}
+
+for i in range(n):
+    name = input("\nEnter student name: ")
+    days = set(input("Enter days present (space separated): ").split())
+    attendance[name] = days
+
+# total attendance per student
+print("\nTotal attendance days per student:")
+for name, days in attendance.items():
+    print(name, ":", len(days))
+
+# find all working days
+all_days = set.union(*attendance.values())
+
+# students who attended on all working days
+print("\nStudents who attended on all working days:")
+for name, days in attendance.items():
+    if days == all_days:
+        print(name)

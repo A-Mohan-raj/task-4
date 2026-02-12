@@ -1,0 +1,31 @@
+n = int(input("Enter number of students: "))
+
+quiz = {}
+
+for i in range(n):
+    name = input("\nEnter student name: ")
+    scores = list(map(int, input("Enter scores separated by space: ").split()))
+    quiz[name] = scores
+
+student_avg = {}
+
+for name, marks in quiz.items():
+    avg = sum(marks) / len(marks)
+    student_avg[name] = avg
+
+class_avg = sum(student_avg.values()) / len(student_avg)
+
+above_avg_students = []
+
+for name, avg in student_avg.items():
+    if avg > class_avg:
+        above_avg_students.append(name)
+
+print("\nAverage score per student:")
+for name, avg in student_avg.items():
+    print(name, ":", round(avg, 2))
+
+print("\nClass average:", round(class_avg, 2))
+
+print("\nStudents above class average:")
+print(above_avg_students)

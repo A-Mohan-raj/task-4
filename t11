@@ -1,0 +1,11 @@
+required = set(input().split())
+n = int(input())
+
+for i in range(n):
+    resume = set(input().split())
+    matched = required & resume
+    if len(matched) / len(required) >= 0.7:
+        print("MATCH")
+    else:
+        print("NO MATCH")
+    print(required - resume)

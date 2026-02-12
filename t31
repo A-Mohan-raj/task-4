@@ -1,0 +1,21 @@
+traffic = []
+n = int(input())
+
+for _ in range(n):
+    traffic.append(list(map(int, input().split())))
+
+total = []
+for row in traffic:
+    total.append(sum(row))
+
+junction = total.index(max(total))
+
+hour_sum = [0] * len(traffic[0])
+for row in traffic:
+    for i in range(len(row)):
+        hour_sum[i] += row[i]
+
+hour = hour_sum.index(max(hour_sum))
+
+print(junction)
+print(hour)

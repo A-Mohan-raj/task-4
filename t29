@@ -1,0 +1,17 @@
+n = int(input())
+earnings = {}
+
+for _ in range(n):
+    pid = input()
+    amt = int(input())
+
+    earnings.setdefault(pid, []).append(amt)
+
+avg = {}
+for p in earnings:
+    avg[p] = sum(earnings[p]) / len(earnings[p])
+
+top = max(avg, key=avg.get)
+
+print(earnings)
+print(top)

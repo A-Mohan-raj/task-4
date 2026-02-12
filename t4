@@ -1,0 +1,23 @@
+n1 = int(input("Enter number of items for Day 1 cart: "))
+cart1 = {}
+
+for i in range(n1):
+    item = input("Enter item name: ")
+    qty = int(input("Enter quantity: "))
+    cart1[item] = cart1.get(item, 0) + qty
+
+n2 = int(input("\nEnter number of items for Day 2 cart: "))
+cart2 = {}
+
+for i in range(n2):
+    item = input("Enter item name: ")
+    qty = int(input("Enter quantity: "))
+    cart2[item] = cart2.get(item, 0) + qty
+
+merged_cart = cart1.copy()
+
+for item, qty in cart2.items():
+    merged_cart[item] = merged_cart.get(item, 0) + qty
+
+print("\nMerged Cart:")
+print(merged_cart)

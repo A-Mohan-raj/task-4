@@ -1,0 +1,27 @@
+n = int(input())
+papers = {}
+all_keys = set()
+common = None
+max_paper = ""
+max_count = 0
+
+for _ in range(n):
+    pid = input()
+    keys = set(input().split())
+    papers[pid] = keys
+
+for p in papers:
+    all_keys |= papers[p]
+
+    if common is None:
+        common = papers[p]
+    else:
+        common &= papers[p]
+
+    if len(papers[p]) > max_count:
+        max_count = len(papers[p])
+        max_paper = p
+
+print(all_keys)
+print(common)
+print(max_paper)

@@ -1,0 +1,21 @@
+
+n = int(input())
+courses = {}
+
+for _ in range(n):
+    course = input()
+    students = set(input().split())
+    courses[course] = students
+
+student_count = {}
+
+for s in courses.values():
+    for stu in s:
+        student_count[stu] = student_count.get(stu, 0) + 1
+
+multi_course = [s for s in student_count if student_count[s] > 1]
+
+max_course = max(courses, key=lambda c: len(courses[c]))
+
+print(multi_course)
+print(max_course)

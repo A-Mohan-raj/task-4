@@ -1,0 +1,16 @@
+n = int(input())
+records = []
+out = set()
+valid = True
+
+for _ in range(n):
+    r = eval(input())
+    records.append(r)
+
+for r in records:
+    if r["stock"] <= 0:
+        valid = False
+        out.add(r["category"])
+
+print(valid)
+print(out)

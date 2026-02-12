@@ -1,0 +1,30 @@
+n = int(input("Enter number of employees: "))
+
+employees = {}
+
+for i in range(n):
+    name = input("\nEnter employee name: ")
+    skills = set(input("Enter skills (space separated): ").split())
+    employees[name] = skills
+
+python_sql = []
+
+for name, skills in employees.items():
+    if "Python" in skills and "SQL" in skills:
+        python_sql.append(name)
+
+all_skills = set()
+
+for skills in employees.values():
+    all_skills = all_skills.union(skills)
+
+common_skills = set.intersection(*employees.values())
+
+print("\nEmployees who know both Python and SQL:")
+print(python_sql)
+
+print("\nSkills known by at least one employee:")
+print(all_skills)
+
+print("\nSkills known by all employees:")
+print(common_skills)

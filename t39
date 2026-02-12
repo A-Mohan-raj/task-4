@@ -1,0 +1,19 @@
+
+n = int(input())
+entries = []
+players = []
+invalid = []
+
+for _ in range(n):
+    p = input()
+    s = int(input())
+    if p in players:
+        invalid.append((p, s))
+    else:
+        players.append(p)
+        entries.append((p, s))
+
+entries.sort(key=lambda x: x[1], reverse=True)
+
+print(invalid)
+print(entries)

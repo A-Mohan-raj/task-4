@@ -1,0 +1,22 @@
+n = int(input())
+data = {}
+
+for _ in range(n):
+    user = input()
+    usage = list(map(int, input().split()))
+    data[user] = usage
+
+limit = int(input())
+
+total = {}
+avg = {}
+
+for u in data:
+    total[u] = sum(data[u])
+    avg[u] = total[u] / len(data[u])
+
+exceeded = [u for u in total if total[u] > limit]
+top = max(avg, key=avg.get)
+
+print(exceeded)
+print(top)

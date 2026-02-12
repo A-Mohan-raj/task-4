@@ -1,0 +1,7 @@
+doc1 = ["a","b","c","c"]
+doc2 = ["b","c","d"]
+
+s1, s2 = set(doc1), set(doc2)
+jac = len(s1 & s2) / len(s1 | s2) if (s1 | s2) else 1.0
+print(jac)
+print(jac >= 0.5)

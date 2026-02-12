@@ -1,0 +1,16 @@
+n = int(input())
+sales = {}
+
+for _ in range(n):
+    cat = input()
+    amounts = list(map(int, input().split()))
+    sales[cat] = amounts
+
+total = {}
+for c in sales:
+    total[c] = sum(sales[c])
+
+top_cat = max(total, key=total.get)
+
+print(total)
+print(top_cat)

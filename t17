@@ -1,0 +1,33 @@
+n = int(input("Enter number of student records: "))
+
+records = []
+
+for i in range(n):
+    print(f"\nRecord {i+1}")
+    name = input("Enter student name: ")
+    dept = input("Enter department: ")
+    cgpa = float(input("Enter CGPA: "))
+    records.append({"name": name, "dept": dept, "cgpa": cgpa})
+
+dept_total = {}
+dept_count = {}
+
+for r in records:
+    dept = r["dept"]
+    cgpa = r["cgpa"]
+
+    if dept in dept_total:
+        dept_total[dept] += cgpa
+        dept_count[dept] += 1
+    else:
+        dept_total[dept] = cgpa
+        dept_count[dept] = 1
+
+dept_avg = {}
+
+for dept in dept_total:
+    dept_avg[dept] = dept_total[dept] / dept_count[dept]
+
+print("\nDepartment-wise Average CGPA:")
+for dept, avg in dept_avg.items():
+    print(dept, ":", round(avg, 2))

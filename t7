@@ -1,0 +1,19 @@
+n = int(input("Enter number of messages: "))
+
+messages = []
+
+for i in range(n):
+    msg = input("Enter message: ")
+    messages.append(msg)
+
+cleaned = []
+seen = set()
+
+for msg in messages:
+    if msg.strip() != "" and msg not in seen:
+        cleaned.append(msg)
+        seen.add(msg)
+
+print("\nCleaned Messages:")
+for m in cleaned:
+    print(m)

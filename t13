@@ -1,0 +1,25 @@
+n = int(input("Enter number of customers: "))
+
+purchases = {}
+
+for i in range(n):
+    name = input("\nEnter customer name: ")
+    amount = float(input("Enter total purchase amount: "))
+    purchases[name] = amount
+
+final_amounts = {}
+
+for name, amount in purchases.items():
+
+    if amount > 10000:
+        discount = amount * 0.20
+    elif amount > 5000:
+        discount = amount * 0.10
+    else:
+        discount = 0
+
+    final_amounts[name] = amount - discount
+
+print("\nFinal Payable Amounts:")
+for name, amt in final_amounts.items():
+    print(name, ":", round(amt, 2))

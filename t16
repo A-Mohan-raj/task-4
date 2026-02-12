@@ -1,0 +1,28 @@
+n = int(input("Enter number of orders: "))
+
+orders = []
+
+for i in range(n):
+    dish = input("Enter dish name: ")
+    orders.append(dish)
+
+count = {}
+
+for dish in orders:
+    if dish in count:
+        count[dish] += 1
+    else:
+        count[dish] = 1
+
+most_ordered = max(count, key=count.get)
+
+ordered_once = []
+
+for dish, freq in count.items():
+    if freq == 1:
+        ordered_once.append(dish)
+
+print("\nMost ordered dish:", most_ordered)
+
+print("\nDishes ordered exactly once:")
+print(ordered_once)

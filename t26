@@ -1,0 +1,15 @@
+n = int(input())
+posts = []
+
+for _ in range(n):
+    posts.append(set(input().split()))
+
+all_tags = set()
+common = posts[0]
+
+for p in posts:
+    all_tags |= p
+    common &= p
+
+print(all_tags)
+print(common)

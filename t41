@@ -1,0 +1,20 @@
+
+n = int(input())
+data = {}
+
+for _ in range(n):
+    s = input()
+    lessons = set(input().split())
+    data[s] = lessons
+
+all_lessons = set()
+for v in data.values():
+    all_lessons |= v
+
+for s in data:
+    if data[s] == all_lessons:
+        print(s)
+
+for s in data:
+    if len(data[s]) < len(all_lessons) / 2:
+        print(s)

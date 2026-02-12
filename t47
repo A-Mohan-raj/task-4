@@ -1,0 +1,20 @@
+n = int(input())
+data = {}
+
+for _ in range(n):
+    d = input()
+    hours = list(map(int, input().split()))
+    data[d] = hours
+
+total = {}
+sum_all = 0
+
+for d in data:
+    total[d] = sum(data[d])
+    sum_all += total[d]
+
+avg = sum_all / len(data)
+above = [d for d in total if total[d] > avg]
+
+print(total)
+print(above)

@@ -1,0 +1,26 @@
+n = int(input())
+data = {}
+
+for _ in range(n):
+    emp = input()
+    cert = set(input().split())
+    data[emp] = cert
+
+common = None
+for c in data.values():
+    if common is None:
+        common = c
+    else:
+        common &= c
+
+unique = []
+for e in data:
+    others = set()
+    for o in data:
+        if o != e:
+            others |= data[o]
+    if data[e] - others:
+        unique.append(e)
+
+print(common)
+print(unique)

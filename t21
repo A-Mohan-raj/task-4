@@ -1,0 +1,17 @@
+n = int(input())
+data = {}
+
+for _ in range(n):
+    name = input()
+    qs = set(map(int, input().split()))
+    data[name] = qs
+
+all_qs = set()
+for qs in data.values():
+    all_qs |= qs
+
+for name in data:
+    if data[name] == all_qs:
+        print(name)
+
+print(len(all_qs))

@@ -1,0 +1,16 @@
+n = int(input())
+data = {}
+
+for _ in range(n):
+    f = input()
+    d = list(map(int, input().split()))
+    data[f] = d
+
+avg = {}
+for f in data:
+    avg[f] = sum(data[f]) / len(data[f])
+
+top = max(avg, key=avg.get)
+
+print(avg)
+print(top)
